@@ -15,7 +15,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 class CustomScaler(BaseEstimator,TransformerMixin): 
     
     def __init__(self,columns,copy=True,with_mean=True,with_std=True):
-        self.scaler = StandardScaler(copy,with_mean,with_std)
+        self.scaler = StandardScaler(copy=copy, with_mean=with_mean, with_std=with_std)
         self.columns = columns
         self.mean_ = None
         self.var_ = None
