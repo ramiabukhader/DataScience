@@ -28,7 +28,7 @@ class CustomScaler(BaseEstimator,TransformerMixin):
 
     def transform(self, X, y=None, copy=None):
         init_col_order = X.columns
-        X_scaled = pd.DataFrame(self.scaler.transform(X[self.columns]), columns=self.columns)
+        X_scaled = pd.DataFrame(self.scaler.transform(X[self.columns]), columns=self.columns, index=X.index)
         X_not_scaled = X.loc[:,~X.columns.isin(self.columns)]
         return pd.concat([X_not_scaled, X_scaled], axis=1)[init_col_order]
 
