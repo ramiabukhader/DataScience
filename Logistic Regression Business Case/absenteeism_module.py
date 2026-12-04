@@ -38,9 +38,9 @@ class absenteeism_model():
       
         def __init__(self, model_file, scaler_file):
             # read the 'model' and 'scaler' files which were saved
-            with open('model','rb') as model_file, open('scaler', 'rb') as scaler_file:
-                self.reg = pickle.load(model_file)
-                self.scaler = pickle.load(scaler_file)
+            with open(model_file, 'rb') as model_fh, open(scaler_file, 'rb') as scaler_fh:
+                self.reg = pickle.load(model_fh)
+                self.scaler = pickle.load(scaler_fh)
                 self.data = None
         
         # take a data file (*.csv) and preprocess it in the same way as in the lectures
